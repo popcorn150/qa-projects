@@ -37,7 +37,7 @@ flutter devices
 flutter run -d <device-id>
 ```
 
-The app uses shared preferences for local persistence. Android and Chrome behavior are both covered by the code, but not yet verified on a personal Android device.
+The app uses shared preferences for local persistence. The Android debug build was successfully installed and relaunched on a TECNO BG6 running Android 13. Full real-device UI and integration-test coverage has not yet been verified.
 
 ## Workflow
 
