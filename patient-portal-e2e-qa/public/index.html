@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fictional Patient Portal</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section id="login-view" class="card">
+        <h1>Fictional Patient Portal</h1>
+        <form id="login-form">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" required />
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+          <button type="submit">Sign in</button>
+        </form>
+        <p id="login-error" class="error" role="alert"></p>
+      </section>
+
+      <section id="portal-view" class="hidden">
+        <header>
+          <h1>Patient Portal</h1>
+          <button id="logout-button" type="button">Sign out</button>
+        </header>
+        <p id="role"></p>
+
+        <nav>
+          <button type="button" data-section="patients">Patients</button>
+          <button type="button" data-section="appointments">Appointments</button>
+          <button type="button" data-section="bills">Bills</button>
+        </nav>
+
+        <section id="patients" class="portal-section">
+          <h2>Fictional patients</h2>
+          <ul id="patient-list"></ul>
+          <form id="patient-form" class="hidden">
+            <label for="patient-name">Name</label>
+            <input id="patient-name" name="name" required />
+            <label for="patient-dob">Date of birth</label>
+            <input id="patient-dob" name="dateOfBirth" type="date" required />
+            <button type="submit">Add patient</button>
+          </form>
+          <p id="patient-error" class="error" role="alert"></p>
+        </section>
+
+        <section id="appointments" class="portal-section hidden">
+          <h2>Appointments</h2>
+          <ul id="appointment-list"></ul>
+          <form id="appointment-form">
+            <label for="appointment-patient">Patient ID</label>
+            <input id="appointment-patient" name="patientId" value="patient-001" required />
+            <label for="appointment-date">Date</label>
+            <input id="appointment-date" name="date" type="date" required />
+            <label for="appointment-time">Time</label>
+            <input id="appointment-time" name="time" type="time" required />
+            <label for="clinician">Clinician</label>
+            <input id="clinician" name="clinician" value="Dr Fiction" required />
+            <button type="submit">Schedule</button>
+          </form>
+          <p id="appointment-error" class="error" role="alert"></p>
+        </section>
+
+        <section id="bills" class="portal-section hidden">
+          <h2>Bills</h2>
+          <ul id="bill-list"></ul>
+          <p id="bill-error" class="error" role="alert"></p>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
