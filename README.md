@@ -98,3 +98,5 @@ flutter analyze
 - Generated dependencies and build artifacts are excluded through `.gitignore`.
 - Run the relevant tests manually before pushing.
 - Device or environment limitations are recorded honestly.
+
+`Local tests passed; GitHub Actions execution is currently blocked by an account billing issue.`
