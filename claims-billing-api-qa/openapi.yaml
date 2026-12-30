@@ -1,0 +1,124 @@
+openapi: 3.0.3
+info:
+  title: Claims & Billing API QA
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+paths:
+  /health:
+    get:
+      responses:
+        '200':
+          description: Service is healthy
+  /claims:
+    post:
+      summary: Create a claim
+      parameters:
+        - $ref: '#/components/parameters/Role'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateClaim'
+      responses:
+        '201': { description: Claim created }
+        '400': { description: Invalid claim }
+        '401': { description: Missing role }
+        '403': { description: Role not permitted }
+        '422': { description: Coverage limit exceeded }
+    get:
+      summary: List claims
+      parameters:
+        - $ref: '#/components/parameters/Role'
+      responses:
+        '200': { description: Claim list }
+  /claims/{id}:
+    get:
+      summary: Retrieve a claim
+      parameters:
+        - $ref: '#/components/parameters/ClaimId'
+        - $ref: '#/components/parameters/Role'
+      responses:
+        '200': { description: Claim found }
+        '404': { description: Claim not found }
+  /claims/{id}/status:
+    patch:
+      summary: Approve or reject a claim
+      parameters:
+        - $ref: '#/components/parameters/ClaimId'
+        - $ref: '#/components/parameters/Role'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [approved, rejected]
+      responses:
+        '200': { description: Status updated }
+        '400': { description: Invalid status }
+        '409': { description: Invalid transition }
+  /claims/{id}/bill:
+    get:
+      summary: Get a claim bill
+      parameters:
+        - $ref: '#/components/parameters/ClaimId'
+        - $ref: '#/components/parameters/Role'
+      responses:
+        '200': { description: Bill found }
+        '409': { description: Bill unavailable }
+  /claims/{id}/payments:
+    post:
+      summary: Record a payment
+      parameters:
+        - $ref: '#/components/parameters/ClaimId'
+        - $ref: '#/components/parameters/Role'
+        - name: idempotency-key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount]
+              properties:
+                amount:
+                  type: number
+                  minimum: 0.01
+      responses:
+        '201': { description: Payment created or replayed }
+        '400': { description: Invalid payment }
+        '409': { description: Claim status or duplicate-payment conflict }
+components:
+  parameters:
+    Role:
+      name: x-role
+      in: header
+      required: true
+      schema:
+        type: string
+        enum: [billing-clerk, claims-reviewer, admin]
+    ClaimId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+  schemas:
+    CreateClaim:
+      type: object
+      required: [patientId, providerId, serviceDate, amount, diagnosisCode]
+      properties:
+        patientId: { type: string }
+        providerId: { type: string }
+        serviceDate: { type: string, format: date }
+        amount: { type: number, minimum: 0.01, maximum: 10000 }
+        diagnosisCode: { type: string }

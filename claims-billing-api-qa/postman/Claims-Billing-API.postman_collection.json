@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "Claims & Billing API QA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/health"
+      }
+    },
+    {
+      "name": "Create claim",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-role", "value": "billing-clerk" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": \"fictional-patient-001\",\n  \"providerId\": \"fictional-provider-001\",\n  \"serviceDate\": \"2026-12-29\",\n  \"amount\": 1000,\n  \"diagnosisCode\": \"Z00.00\"\n}"
+        },
+        "url": "http://localhost:3000/claims"
+      }
+    },
+    {
+      "name": "Approve claim",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-role", "value": "claims-reviewer" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"status\": \"approved\" }"
+        },
+        "url": "http://localhost:3000/claims/claim-1/status"
+      }
+    },
+    {
+      "name": "Get bill",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "x-role", "value": "billing-clerk" }
+        ],
+        "url": "http://localhost:3000/claims/claim-1/bill"
+      }
+    },
+    {
+      "name": "Create payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-role", "value": "billing-clerk" },
+          { "key": "idempotency-key", "value": "payment-key-001" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"amount\": 200 }"
+        },
+        "url": "http://localhost:3000/claims/claim-1/payments"
+      }
+    }
+  ]
+}
